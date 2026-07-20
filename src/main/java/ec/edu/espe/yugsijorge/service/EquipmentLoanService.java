@@ -18,7 +18,7 @@ public class EquipmentLoanService {
     }
 
     public LoanResponse createLoan(String equipmentCode, String borrowerEmail, int loanDays) {
-        // Validaciones iniciales (antes de consultas externas)
+        // Validaciones iniciales antes de las consultas externas
         if (equipmentCode == null || equipmentCode.trim().isEmpty()) {
             throw new ValidationException("Código de equipo inválido");
         }
@@ -29,7 +29,7 @@ public class EquipmentLoanService {
             throw new ValidationException("Los días de préstamo deben estar entre 1 y 15");
         }
 
-        // Validaciones de negocio (dependencias externas)
+        // Validaciones de negocio
         if (policyClient.isUserBlocked(borrowerEmail)) {
             throw new BusinessException("Usuario bloqueado por políticas institucionales");
         }
